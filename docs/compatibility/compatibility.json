@@ -1,7 +1,7 @@
 {
   "schema": "selfhost.vendor_compat/v1",
-  "updated": "2026-12-05T20:58:48.486Z",
-  "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47568305287",
+  "updated": "2026-12-06T08:19:07.001Z",
+  "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47627072009",
   "event_schemas": {
     "schema": "selfhost.event_versions/v1",
     "support_months": 12,
@@ -26,8 +26,8 @@
           "status": "passing",
           "live": "not_run",
           "first_tested": "2026-12-04",
-          "last_tested": "2026-12-05",
-          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47568305287",
+          "last_tested": "2026-12-06",
+          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47627072009",
           "checks": [
             {
               "id": "install",
@@ -1978,8 +1978,8 @@
           "status": "passing",
           "live": "not_run",
           "first_tested": "2026-12-04",
-          "last_tested": "2026-12-05",
-          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47568305287",
+          "last_tested": "2026-12-06",
+          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47627072009",
           "checks": [
             {
               "id": "install",
@@ -2823,8 +2823,8 @@
           "status": "passing",
           "live": "not_run",
           "first_tested": "2026-12-05",
-          "last_tested": "2026-12-05",
-          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47568305287",
+          "last_tested": "2026-12-06",
+          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47627072009",
           "checks": [
             {
               "id": "install",
@@ -3350,8 +3350,8 @@
           "status": "broken",
           "live": "not_run",
           "first_tested": "2026-11-17",
-          "last_tested": "2026-12-05",
-          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47568305287",
+          "last_tested": "2026-12-06",
+          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47627072009",
           "checks": [
             {
               "id": "install",
@@ -3376,7 +3376,7 @@
             {
               "id": "gateway-connect",
               "status": "fail",
-              "detail": "No /llm/anthropic/v1/messages request with the virtual key.\nThe stand-in gateway got no request.\n\u001b[91m\u001b[1mError: \u001b[0m{\n  \"name\": \"UnknownError\",\n  \"data\": {\n    \"message\": \"Unexpected server error. Check server logs for details.\",\n    \"ref\": \"err_97185ced\"\n  }\n}"
+              "detail": "No /llm/anthropic/v1/messages request with the virtual key.\nThe stand-in gateway got no request.\n\u001b[91m\u001b[1mError: \u001b[0m{\n  \"name\": \"UnknownError\",\n  \"data\": {\n    \"message\": \"Unexpected server error. Check server logs for details.\",\n    \"ref\": \"err_58e25898\"\n  }\n}"
             },
             {
               "id": "live-session",
