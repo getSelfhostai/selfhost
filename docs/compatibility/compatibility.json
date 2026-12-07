@@ -1,7 +1,7 @@
 {
   "schema": "selfhost.vendor_compat/v1",
-  "updated": "2026-12-07T09:03:10.825Z",
-  "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47785790800",
+  "updated": "2026-12-07T17:09:04.450Z",
+  "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47874760513",
   "event_schemas": {
     "schema": "selfhost.event_versions/v1",
     "support_months": 12,
@@ -27,7 +27,7 @@
           "live": "not_run",
           "first_tested": "2026-12-04",
           "last_tested": "2026-12-07",
-          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47785790800",
+          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47874760513",
           "checks": [
             {
               "id": "install",
@@ -1979,7 +1979,7 @@
           "live": "not_run",
           "first_tested": "2026-12-04",
           "last_tested": "2026-12-07",
-          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47785790800",
+          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47874760513",
           "checks": [
             {
               "id": "install",
@@ -2824,7 +2824,7 @@
           "live": "not_run",
           "first_tested": "2026-12-05",
           "last_tested": "2026-12-07",
-          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47785790800",
+          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47874760513",
           "checks": [
             {
               "id": "install",
@@ -3351,7 +3351,7 @@
           "live": "not_run",
           "first_tested": "2026-11-17",
           "last_tested": "2026-12-07",
-          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47785790800",
+          "run_url": "https://github.com/getSelfhostai/selfhost/actions/runs/47874760513",
           "checks": [
             {
               "id": "install",
@@ -3376,7 +3376,7 @@
             {
               "id": "gateway-connect",
               "status": "fail",
-              "detail": "No /llm/anthropic/v1/messages request with the virtual key.\nThe stand-in gateway got no request.\n\u001b[91m\u001b[1mError: \u001b[0m{\n  \"name\": \"UnknownError\",\n  \"data\": {\n    \"message\": \"Unexpected server error. Check server logs for details.\",\n    \"ref\": \"err_c29073b3\"\n  }\n}"
+              "detail": "No /llm/anthropic/v1/messages request with the virtual key.\nThe stand-in gateway got no request.\n\u001b[91m\u001b[1mError: \u001b[0m{\n  \"name\": \"UnknownError\",\n  \"data\": {\n    \"message\": \"Unexpected server error. Check server logs for details.\",\n    \"ref\": \"err_41fc6c5c\"\n  }\n}"
             },
             {
               "id": "live-session",
