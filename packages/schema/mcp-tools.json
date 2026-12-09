@@ -1201,7 +1201,8 @@
                       "daytona",
                       "modal",
                       "coder",
-                      "opensandbox"
+                      "opensandbox",
+                      "sandboxplease"
                     ]
                   },
                   "allow": {
@@ -1216,7 +1217,8 @@
                         "daytona",
                         "modal",
                         "coder",
-                        "opensandbox"
+                        "opensandbox",
+                        "sandboxplease"
                       ]
                     }
                   },
@@ -1414,6 +1416,44 @@
                         }
                       },
                       "opensandbox": {
+                        "additionalProperties": false,
+                        "description": "How selfhost reaches this runtime. The key stays in the environment variable named here; selfhost never stores it.",
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "pattern": "^https?://",
+                            "description": "The provider's API address: required for coder and opensandbox (the team's own server), optional for the hosted ones. On a team server only the server's own selfhost.toml (SELFHOST_CONFIG) or its SELFHOST_RUNTIME_<NAME>_URL variable sets it; a team's stored policy cannot.",
+                            "type": "string"
+                          },
+                          "api_key_env": {
+                            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                            "description": "Environment variable on the server that holds the provider's API key: for modal, its token id. Unset uses the provider's usual name, such as E2B_API_KEY. On a team server only the server's own selfhost.toml (SELFHOST_CONFIG) sets it; a team's stored policy cannot.",
+                            "type": "string"
+                          },
+                          "api_secret_env": {
+                            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                            "description": "Environment variable on the server that holds the second half of a two-part key: for modal, its token secret (default MODAL_TOKEN_SECRET).",
+                            "type": "string"
+                          },
+                          "template": {
+                            "minLength": 1,
+                            "description": "The provider's template, snapshot or image to start from.",
+                            "type": "string"
+                          },
+                          "usd_per_hour": {
+                            "minimum": 0,
+                            "description": "What one sandbox costs an hour, in USD, when the provider publishes no rate: the team's own server (opensandbox) or Coder. Overrides the built-in list price for the others.",
+                            "type": "number"
+                          },
+                          "create_timeout_seconds": {
+                            "minimum": 30,
+                            "maximum": 3600,
+                            "description": "How long creating one sandbox may take before the run's attempt fails, in seconds: opensandbox, whose server answers only once the container and its egress sidecar are up. Default 600. A sandbox whose create fails is stopped either way.",
+                            "type": "integer"
+                          }
+                        }
+                      },
+                      "sandboxplease": {
                         "additionalProperties": false,
                         "description": "How selfhost reaches this runtime. The key stays in the environment variable named here; selfhost never stores it.",
                         "type": "object",
@@ -1731,14 +1771,15 @@
                     ],
                     "properties": {
                       "tool": {
-                        "description": "Where background agents run: e2b, daytona, modal, coder, or opensandbox for the team's own server or cluster.",
+                        "description": "Where background agents run: e2b, daytona, modal, coder, sandboxplease, or opensandbox for the team's own server or cluster.",
                         "type": "string",
                         "enum": [
                           "e2b",
                           "daytona",
                           "modal",
                           "coder",
-                          "opensandbox"
+                          "opensandbox",
+                          "sandboxplease"
                         ]
                       },
                       "url": {

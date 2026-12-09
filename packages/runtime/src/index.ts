@@ -17,6 +17,7 @@ export { type E2BSdk, e2bRuntime } from "./adapters/e2b.js";
 export { MODAL_APP, type ModalSdk, modalRuntime } from "./adapters/modal.js";
 export { type OpenSandboxSdk, openSandboxRuntime } from "./adapters/opensandbox.js";
 export type { AdapterOptions } from "./adapters/options.js";
+export { type SandboxPleaseSdk, sandboxPleaseRuntime } from "./adapters/sandboxplease.js";
 export {
   type CapStop,
   type GuardOptions,

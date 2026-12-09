@@ -10,6 +10,7 @@ import {
   PTY_BOOTSTRAP,
   PTY_READY_MARKER,
 } from "../src/adapters/coder.js";
+import { bytesOf } from "../src/adapters/common.js";
 import type { DaytonaBox, DaytonaSdk } from "../src/adapters/daytona.js";
 import type { E2BBox, E2BInfo, E2BSdk } from "../src/adapters/e2b.js";
 import type { ModalBox, ModalSdk, ModalStream } from "../src/adapters/modal.js";
@@ -18,6 +19,7 @@ import type {
   OpenSandboxInfo,
   OpenSandboxSdk,
 } from "../src/adapters/opensandbox.js";
+import type { SandboxPleaseSdk } from "../src/adapters/sandboxplease.js";
 import { runShell, type ShellOptions } from "./shell.js";
 
 export interface CloudBox {
@@ -533,4 +535,65 @@ export function fakeCoder(cloud: Cloud, base = "https://coder.example.com") {
     return socket;
   };
   return { fetch, webSocket, token, base, urls };
+}
+
+export function fakeSandboxPlease(cloud: Cloud): SandboxPleaseSdk {
+  type Box = Awaited<
+    ReturnType<InstanceType<SandboxPleaseSdk["SandboxPlease"]>["sandboxes"]["get"]>
+  >;
+  const handle = (box: CloudBox): Box => ({
+    id: box.id,
+    info: {
+      status: box.alive ? "running" : "killed",
+      cost: 0.001,
+      started_at: box.createdAt.toISOString(),
+      ended_at: null,
+    },
+    async exec(command, options) {
+      const result = cloud.run(box, command, {
+        ...(options?.cwd ? { cwd: options.cwd } : {}),
+        ...(options?.env ? { env: options.env } : {}),
+        ...(options?.timeout ? { timeoutMs: options.timeout * 1000 } : {}),
+      });
+      if (result.stdout) options?.onStdout?.(result.stdout);
+      if (result.stderr) options?.onStderr?.(result.stderr);
+      if (result.timedOut) {
+        throw Object.assign(new Error("deadline"), { code: "deadline_exceeded" });
+      }
+      return result;
+    },
+    files: {
+      async write(path, content) {
+        cloud.live(box.id).files.set(path, bytesOf(content));
+      },
+      async readBytes(path) {
+        const bytes = cloud.live(box.id).files.get(path);
+        if (!bytes) throw new Error(`No such file: ${path}`);
+        return bytes;
+      },
+    },
+    async kill() {
+      box.alive = false;
+      this.info = { ...this.info, status: "killed", ended_at: cloud.now().toISOString() };
+    },
+  });
+  return {
+    SandboxPlease: class {
+      sandboxes: InstanceType<SandboxPleaseSdk["SandboxPlease"]>["sandboxes"] = {
+        async create(params) {
+          const box = cloud.add({}, { ...params });
+          box.env = { ...params.env };
+          return handle(box);
+        },
+        async get(id) {
+          const box = cloud.boxes.get(id);
+          if (!box) throw Object.assign(new Error(`No such sandbox: ${id}`), { status: 404 });
+          return handle(box);
+        },
+        async list() {
+          return [...cloud.boxes.values()].filter((box) => box.alive).map(handle);
+        },
+      };
+    },
+  };
 }

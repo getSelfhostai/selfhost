@@ -103,6 +103,18 @@ to its Kubernetes operator, with per-sandbox egress policy built in.
   `opensandbox-server init-config ~/.sandbox.toml --example docker` and `opensandbox-server`
   (Docker must be running). On Kubernetes, install its operator and point `url` at the server.
 
+### SandboxPlease
+
+Set `SANDBOXPLEASE_API_KEY` on the server and choose `default = "sandboxplease"` in
+`[runtime]`. The server's Docker image includes the SDK. For a source installation,
+install the optional peer `sandboxplease@0.5.0` next to the server.
+
+Set `template` under `[runtime.providers.sandboxplease]` to select a SandboxPlease
+template. Public container images require a provider that accepts them. E2B on
+SandboxPlease credits accepts supported templates only. The adapter streams command
+output and supports egress policies and environment secrets. Its logs and sandbox
+listing are local to the adapter instance. Snapshots are unavailable through the adapter.
+
 ## Egress and secrets from one policy
 
 `[egress]` and `[secrets]` are translated into each provider's own controls by

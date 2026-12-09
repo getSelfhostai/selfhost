@@ -49,7 +49,7 @@ export const INTEGRATION_NAMES = {
 export const INTEGRATION_TOOLS = {
   router: ["bifrost", "litellm"],
   tracer: ["langfuse", "phoenix", "datadog", "otlp"],
-  runtime: ["e2b", "daytona", "modal", "coder", "opensandbox"],
+  runtime: ["e2b", "daytona", "modal", "coder", "opensandbox", "sandboxplease"],
   reviewer: ["pr-agent", "claude-code-action", "coderabbit"],
 } as const;
 
@@ -86,6 +86,7 @@ export const TOOL_NAMES: Record<string, string> = {
   modal: "Modal",
   coder: "Coder",
   opensandbox: "OpenSandbox (your own server)",
+  sandboxplease: "SandboxPlease",
   "pr-agent": "PR-Agent",
   "claude-code-action": "Claude Code Action",
   coderabbit: "CodeRabbit",

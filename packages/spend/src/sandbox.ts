@@ -22,6 +22,7 @@ const RUNTIME_NAMES: Record<string, string> = {
   modal: "Modal",
   coder: "Coder",
   opensandbox: "OpenSandbox",
+  sandboxplease: "SandboxPlease",
 };
 
 /** Alerts that end a run as far as its sandbox is concerned: it failed or got stuck. */

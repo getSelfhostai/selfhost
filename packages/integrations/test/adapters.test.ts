@@ -40,7 +40,7 @@ describe("adapters", () => {
   it("has one adapter per tool in the schema, each describing its check and docs", () => {
     const pairs = ADAPTERS.map((a) => `${a.kind}:${a.tool}`);
     expect(new Set(pairs).size).toBe(pairs.length);
-    expect(pairs).toHaveLength(14);
+    expect(pairs).toHaveLength(15);
     for (const adapter of ADAPTERS) {
       const description = adapter.describe();
       expect(description).toMatchObject({ kind: adapter.kind, tool: adapter.tool });
@@ -332,6 +332,28 @@ describe("tracers", () => {
 });
 
 describe("runtimes", () => {
+  it("sandboxplease: lists sandboxes with a Bearer token", async () => {
+    const answers = {
+      "GET https://api.sandboxplease.com/v1/sandboxes": withHeader(
+        "authorization",
+        `Bearer ${KEY}`,
+        { status: 200, body: { data: [] } },
+        { status: 401, body: { error: { code: "invalid_key" } } },
+      ),
+    };
+    const integrations = { runtime: { tool: "sandboxplease" as const } };
+    expectStatus(
+      (await check(integrations, "runtime", answers, { SANDBOXPLEASE_API_KEY: KEY })).state,
+      "connected",
+      "accepts the key in SANDBOXPLEASE_API_KEY",
+    );
+    expectStatus(
+      (await check(integrations, "runtime", answers)).state,
+      "error",
+      "Set the environment variable SANDBOXPLEASE_API_KEY",
+    );
+  });
+
   it("e2b: lists sandboxes with X-API-Key, E2B_API_KEY by default", async () => {
     const answers = {
       "GET https://api.e2b.app/v2/sandboxes?limit=1": withHeader(
