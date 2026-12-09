@@ -10,7 +10,14 @@ import { NonEmpty, StringEnum } from "./common.js";
 export const CREDENTIAL_EVENT_DATA_VERSION = 1;
 
 /** Runtime kinds a location or a credential event can name. Same list as @selfhost/runtime. */
-export const RUNTIME_KINDS_RECORDED = ["e2b", "daytona", "modal", "coder", "opensandbox"] as const;
+export const RUNTIME_KINDS_RECORDED = [
+  "e2b",
+  "daytona",
+  "modal",
+  "coder",
+  "opensandbox",
+  "sandboxplease",
+] as const;
 
 export const CREDENTIAL_KINDS = ["github_app_token", "gateway_key", "secret"] as const;
 export type CredentialKind = (typeof CREDENTIAL_KINDS)[number];

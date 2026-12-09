@@ -103,6 +103,16 @@ export const RUNTIMES: Readonly<Record<RuntimeKind, RuntimeInfo>> = {
     regions: "any",
     docs: "https://coder.com/docs/reference/api",
   },
+  sandboxplease: {
+    kind: "sandboxplease",
+    name: "SandboxPlease",
+    billing: "reserved",
+    defaultSize: { cpu: 2, memoryGiB: 4 },
+    sizeAtCreate: true,
+    regions: ["us", "eu", "asia"],
+    sdk: { name: "sandboxplease", version: "0.5.0", license: "MIT" },
+    docs: "https://sandboxplease.com/docs",
+  },
   opensandbox: {
     kind: "opensandbox",
     name: "OpenSandbox",

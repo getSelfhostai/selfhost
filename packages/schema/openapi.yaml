@@ -10123,6 +10123,7 @@ components:
             - modal
             - coder
             - opensandbox
+            - sandboxplease
         sandbox_id:
           minLength: 1
           description: The provider's id for the sandbox.

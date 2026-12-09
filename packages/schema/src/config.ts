@@ -694,6 +694,7 @@ export const RuntimeSchema = Type.Object(
           modal: Type.Optional(RuntimeProviderSchema),
           coder: Type.Optional(RuntimeProviderSchema),
           opensandbox: Type.Optional(RuntimeProviderSchema),
+          sandboxplease: Type.Optional(RuntimeProviderSchema),
         },
         {
           additionalProperties: false,
@@ -1084,7 +1085,7 @@ export const IntegrationsSchema = Type.Object(
         {
           tool: StringEnum(RUNTIME_TOOLS, {
             description:
-              "Where background agents run: e2b, daytona, modal, coder, or opensandbox for the team's own server or cluster.",
+              "Where background agents run: e2b, daytona, modal, coder, sandboxplease, or opensandbox for the team's own server or cluster.",
           }),
           ...RUNTIME_CONNECTION_FIELDS,
         },

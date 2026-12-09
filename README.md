@@ -63,6 +63,8 @@ public; for a private one, `docker login ghcr.io` first or set `SELFHOST_IMAGE` 
 [`deploy/docker`](./deploy/docker/README.md#install-on-a-clean-linux-server)). Background runs
 need the runtime's url and key in the server's `.env` or its own `selfhost.toml`, never a team's
 policy: see [background runs](./deploy/docker/README.md#background-runs).
+For the SandboxPlease runtime, set `SANDBOXPLEASE_API_KEY` and choose
+`default = "sandboxplease"` under `[runtime]`. See the [runtime setup](./packages/runtime/README.md#sandboxplease).
 
 [`deploy/docker`](./deploy/docker/README.md) covers HTTPS, sign-in, upgrades, backups and restores.
 The npm package is the CLI only; it has no server in it. To run the server without Docker, clone

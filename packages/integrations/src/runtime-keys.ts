@@ -6,6 +6,7 @@ import type { CheckResult, Env, Settings } from "./types.js";
 export const RUNTIME_KEYS: Readonly<
   Record<RuntimeTool, { keyEnv: string; what: string; secretEnv?: string; secretWhat?: string }>
 > = {
+  sandboxplease: { keyEnv: "SANDBOXPLEASE_API_KEY", what: "a SandboxPlease API key" },
   e2b: { keyEnv: "E2B_API_KEY", what: "an E2B API key" },
   daytona: { keyEnv: "DAYTONA_API_KEY", what: "a Daytona API key" },
   modal: {

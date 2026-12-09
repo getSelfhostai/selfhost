@@ -5,6 +5,7 @@ import { daytonaRuntime } from "./adapters/daytona.js";
 import { e2bRuntime } from "./adapters/e2b.js";
 import { modalRuntime } from "./adapters/modal.js";
 import { openSandboxRuntime } from "./adapters/opensandbox.js";
+import { sandboxPleaseRuntime } from "./adapters/sandboxplease.js";
 import { providerSettings, type RuntimeConfig, runtimeKey } from "./settings.js";
 import type { RuntimeAdapter, RuntimeKind } from "./types.js";
 
@@ -46,6 +47,8 @@ export function openRuntime(
       return modalRuntime(common);
     case "coder":
       return coderRuntime(common);
+    case "sandboxplease":
+      return sandboxPleaseRuntime(common);
     case "opensandbox":
       return openSandboxRuntime(common);
   }

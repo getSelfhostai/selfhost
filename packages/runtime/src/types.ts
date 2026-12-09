@@ -6,7 +6,14 @@
  */
 
 /** Every runtime selfhost can drive. `opensandbox` is the team's own server or cluster. */
-export const RUNTIME_KINDS = ["e2b", "daytona", "modal", "coder", "opensandbox"] as const;
+export const RUNTIME_KINDS = [
+  "e2b",
+  "daytona",
+  "modal",
+  "coder",
+  "opensandbox",
+  "sandboxplease",
+] as const;
 export type RuntimeKind = (typeof RUNTIME_KINDS)[number];
 
 /** Who may reach what from inside a sandbox. Hosts are exact names or `*.example.com`. */

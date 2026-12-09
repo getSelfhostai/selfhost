@@ -116,6 +116,14 @@ const SUPPORT: Record<CredentialTarget, NativeSupport | undefined> = {
   // Coder Agent Firewall (docs/ai-coder/agent-firewall): allowlist of domain=..., workspace env.
   coder: { names: true, wildcards: true, ranges: false, mixed: false, env: true, inject: false },
   // OpenSandbox networkPolicy egress rules and the Credential Vault on the egress sidecar.
+  sandboxplease: {
+    names: true,
+    wildcards: true,
+    ranges: true,
+    mixed: true,
+    env: true,
+    inject: false,
+  },
   opensandbox: { names: true, wildcards: true, ranges: true, mixed: true, env: true, inject: true },
 };
 
@@ -150,6 +158,7 @@ export type NativeEgress =
         | { networkAllowList: string };
     }
   | { target: "modal"; create: { blockNetwork: true } | { cidrAllowlist: string[] } }
+  | { target: "sandboxplease"; create: { network: "deny-all" | { allow: string[] } } }
   | { target: "coder"; agentFirewall: { allowlist: string[] } }
   | {
       target: "opensandbox";
@@ -317,6 +326,13 @@ export function egressFor(
         native: { target, agentFirewall: { allowlist: keptNames.map((name) => `domain=${name}`) } },
         gaps,
       };
+    case "sandboxplease": {
+      const allow = [...keptNames, ...keptRanges];
+      return {
+        native: { target, create: { network: allow.length ? { allow } : "deny-all" } },
+        gaps,
+      };
+    }
     case "opensandbox":
       return {
         native: {

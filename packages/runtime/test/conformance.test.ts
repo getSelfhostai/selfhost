@@ -12,6 +12,7 @@ import {
   openSandboxRuntime,
   type RuntimeAdapter,
   runConformance,
+  sandboxPleaseRuntime,
 } from "../src/index.js";
 import {
   Cloud,
@@ -21,6 +22,7 @@ import {
   fakeE2B,
   fakeModal,
   fakeOpenSandbox,
+  fakeSandboxPlease,
 } from "./fakes.js";
 import { runShell } from "./shell.js";
 
@@ -56,6 +58,49 @@ describe("conformance", () => {
         logPollMs: 10,
       }),
     );
+  });
+
+  it("the SandboxPlease adapter passes against the SDK's shape", async () => {
+    const cloud = new Cloud("sp");
+    const unmanaged = cloud.add({}, {});
+    const runtime = sandboxPleaseRuntime({
+      settings: {},
+      credentials,
+      secrets,
+      load: async () => fakeSandboxPlease(cloud),
+    });
+    const report = await conforms(runtime);
+    expect(
+      report.checks.filter((check) => check.status === "skip").map((check) => check.name),
+    ).toEqual(["list.labels", "snapshot"]);
+    expect(await runtime.list()).toEqual([]);
+    expect(unmanaged.alive).toBe(true);
+    const sandbox = await runtime.create({
+      timeoutMinutes: 5,
+      size: { cpu: 1, memoryGiB: 2 },
+      egress: { allow: [] },
+      native: { create: { provider: { only: ["e2b"], allow_fallbacks: false } } },
+    });
+    try {
+      expect(await runtime.list()).toEqual([{ id: sandbox.id, state: "running" }]);
+      expect(cloud.boxes.get(sandbox.id)?.params).toMatchObject({
+        timeout: 300,
+        size: { cpu: 1, memory_gb: 2 },
+        network: "deny-all",
+        provider: { only: ["e2b"], allow_fallbacks: false },
+      });
+    } finally {
+      await sandbox.stop();
+    }
+    await expect(
+      runtime.create({
+        timeoutMinutes: 5,
+        onCreated: () => {
+          throw new Error("recording failed");
+        },
+      }),
+    ).rejects.toThrow("recording failed");
+    expect([...cloud.boxes.values()].filter((box) => box.alive)).toEqual([unmanaged]);
   });
 
   it("the Daytona adapter passes against the SDK's shape", async () => {

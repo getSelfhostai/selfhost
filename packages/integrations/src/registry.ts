@@ -18,6 +18,7 @@ import { opensandbox } from "./adapters/opensandbox.js";
 import { otlp } from "./adapters/otlp.js";
 import { phoenix } from "./adapters/phoenix.js";
 import { prAgent } from "./adapters/pr-agent.js";
+import { sandboxplease } from "./adapters/sandboxplease.js";
 import type { AnyAdapter, CheckResult, Env, Fetch, RepoView } from "./types.js";
 
 /** Every tool selfhost can connect, one adapter each. */
@@ -33,6 +34,7 @@ export const ADAPTERS: readonly AnyAdapter[] = [
   modal,
   coder,
   opensandbox,
+  sandboxplease,
   prAgent,
   claudeCodeAction,
   coderabbit,

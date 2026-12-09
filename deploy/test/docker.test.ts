@@ -284,6 +284,7 @@ describe("Dockerfile", () => {
       "@daytona/sdk",
       "e2b",
       "modal",
+      "sandboxplease",
     ]);
     expect(dockerfile).toContain("require('/src/packages/runtime/package.json').peerDependencies");
     expect(dockerfile).toContain("COPY --from=build /runtimes/node_modules /node_modules");
@@ -299,6 +300,7 @@ describe("background runs on Docker", () => {
       "SELFHOST_RUNTIME_CODER_URL",
       "OPEN_SANDBOX_API_KEY",
       "E2B_API_KEY",
+      "SANDBOXPLEASE_API_KEY",
       "DAYTONA_API_KEY",
       "MODAL_TOKEN_ID",
       "MODAL_TOKEN_SECRET",
